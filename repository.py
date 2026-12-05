@@ -52,7 +52,8 @@ def get_all_items(con):
     cur=con.cursor()
 
     cur.execute('''SELECT *
-         FROM libraryItems''')
+         FROM libraryItems
+         WHERE is_deleted = 0''')
     
     rows=cur.fetchall()
 
@@ -61,11 +62,9 @@ def get_all_items(con):
     for row in rows:
         item=get_item(con,row[0])
         if isinstance(item, Book):
-             items.append(item)
-             print(item.id, item.title, item.author, item.isbn) 
+             items.append(item) 
         elif isinstance(item, Magazine): 
               items.append(item)
-              print(item.id, item.title, item.issue_number)
     return items      
 
 
@@ -157,16 +156,21 @@ def return_item(con, member_id, item_id):
      item=get_item(con, item_id)
      if item is None:
           raise ItemNotFound ("Item was not found.") 
+      
+     member=get_member(con, member_id)
+     if member is None:
+        raise ItemNotFound("Member was not found.") 
+    
      cur.execute('''SELECT *
         FROM loans
         WHERE item_id=?
         AND member_id=?
         AND returned_date IS NULL''', (item_id, member_id))
      row = cur.fetchone()
-
+        
      if row is None:
-        return("This member has not borrowed this item.")
-     
+      return "This member has not borrowed this item."
+
      cur.execute('''UPDATE loans
              SET returned_date=date('now')
              WHERE returned_date IS NULL 
@@ -176,3 +180,209 @@ def return_item(con, member_id, item_id):
 
      con.commit()   
           
+# Register member
+
+def register_member(con, member_name):
+    cur = con.cursor()
+
+    try:
+        cur.execute("""
+            INSERT INTO members(name)
+            VALUES(?)
+        """, (member_name,))
+
+        member_id = cur.lastrowid
+
+        con.commit()
+
+        return member_id
+
+    except sqlite3.Error:
+        con.rollback()
+        raise
+    
+# Add book
+
+def add_book(con, title, author, isbn):
+    cur = con.cursor()
+
+    try:
+        cur.execute('''
+            INSERT INTO libraryItems(title)
+            VALUES(?)
+        ''', (title,))
+
+        book_id = cur.lastrowid
+
+        cur.execute('''
+            INSERT INTO books(id, author, isbn)
+            VALUES(?, ?, ?)
+        ''', (book_id, author, isbn))
+
+        con.commit()
+
+        return book_id
+
+    except sqlite3.Error:
+        con.rollback()
+        raise
+    
+    
+    
+
+# Add magazine
+
+def add_magazine(con, title, issue_number):
+    cur = con.cursor()
+
+    try:
+        cur.execute('''
+            INSERT INTO libraryItems(title)
+            VALUES(?)
+        ''', (title,))
+
+        magazine_id = cur.lastrowid
+
+        cur.execute('''
+            INSERT INTO magazines(id, issue_number)
+            VALUES(?, ?)
+        ''', (magazine_id, issue_number))
+
+        con.commit()
+
+        return magazine_id
+
+    except sqlite3.Error:
+        con.rollback()
+        raise
+    
+    
+# Delete member
+
+def delete_member(con, member_id):
+    cur = con.cursor()
+
+    member = get_member(con, member_id)
+
+    if member is None:
+        raise ItemNotFound("Member was not found.")
+
+    cur.execute("""
+        SELECT COUNT(*)
+        FROM loans
+        WHERE member_id = ?
+        AND returned_date IS NULL
+    """, (member_id,))
+
+    active_loans = cur.fetchone()[0]
+
+    if active_loans > 0:
+        raise ItemUnavailable(
+            "Cannot delete a member who has unreturned items."
+        )
+
+    cur.execute("""
+        DELETE FROM members
+        WHERE id = ?
+    """, (member_id,))
+
+    con.commit()    
+    
+
+# Archive book
+
+def delete_book(con, book_id):
+    cur = con.cursor()
+
+    item = get_item(con, book_id)
+
+    if item is None or not isinstance(item, Book):
+        raise ItemNotFound("Book was not found.")
+
+    try:
+        cur.execute("""
+            UPDATE libraryItems
+            SET is_deleted = 1
+            WHERE id = ?
+        """, (book_id,))
+
+        con.commit()
+
+    except sqlite3.Error:
+        con.rollback()
+        raise
+    
+    
+# Archive magazine
+
+def delete_magazine(con, magazine_id):
+    cur = con.cursor()
+
+    item = get_item(con, magazine_id)
+
+    if item is None or not isinstance(item, Magazine):
+        raise ItemNotFound("Magazine was not found.")
+
+    try:
+        cur.execute("""
+            UPDATE libraryItems
+            SET is_deleted = 1
+            WHERE id = ?
+        """, (magazine_id,))
+
+        con.commit()
+
+    except sqlite3.Error:
+        con.rollback()
+        raise       
+    
+    
+    
+
+# GET ARCHIVED ITEMS
+
+def get_archived_items(con):
+    cur = con.cursor()
+
+    cur.execute("""
+        SELECT id
+        FROM libraryItems
+        WHERE is_deleted = 1
+    """)
+
+    rows = cur.fetchall()
+
+    archived_items = []
+
+    for row in rows:
+        item = get_item(con, row[0])
+
+        if item is not None:
+            archived_items.append(item)
+
+    return archived_items
+
+
+
+# RESTORE ARCHIVED ITEM
+
+def restore_item(con, item_id):
+    cur = con.cursor()
+
+    item = get_item(con, item_id)
+
+    if item is None:
+        raise ItemNotFound("Item was not found.")
+
+    try:
+        cur.execute("""
+            UPDATE libraryItems
+            SET is_deleted = 0
+            WHERE id = ?
+        """, (item_id,))
+
+        con.commit()
+
+    except sqlite3.Error:
+        con.rollback()
+        raise    

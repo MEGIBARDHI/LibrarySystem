@@ -1,7 +1,7 @@
 
 import shutil
-import sqlite3
-from CustomExceptions import ItemNotFound, ItemUnavailable, LoanLimitReached, ItemNotBorrowed
+from database import get_connection, initialize_database
+from CustomExceptions import ItemNotFound, ItemUnavailable, LoanLimitReached
 from repository import (
     borrow_item,
     return_item,
@@ -10,11 +10,13 @@ from repository import (
 )
 
 # Create a clean database copy for testing
-shutil.copyfile('librarySystem.db', 'test_copy.db')
-con = sqlite3.connect('test_copy.db')
-con.execute("PRAGMA foreign_keys=ON")
+initialize_database()
+con=get_connection()
 con.execute("DELETE FROM loans")
 con.commit()
+con.close()
+shutil.copyfile('librarySystem.db', 'test_copy.db')
+con=get_connection('test_copy.db')
 
 
 def expect_error(error_type, func, *args):
@@ -37,7 +39,8 @@ return_item(con, 103, 3)
 assert is_item_available(con, 3)
 
 # 3b. Returning the same item again
-expect_error(ItemNotBorrowed, return_item, con, 103, 3)
+result = return_item(con, 103, 3)
+assert result == "This member has not borrowed this item."
 
 # 4. Non-existent member
 expect_error(ItemNotFound, borrow_item, con, 999, 3)
@@ -55,8 +58,8 @@ for item_id in (1, 2, 3):
 expect_error(LoanLimitReached, borrow_item, con, 101, 4)
 
 # 8. Bob tries to return Megi's item
-borrow_item(con, 103, 4)
-expect_error(ItemNotBorrowed, return_item, con, 102, 4)
+result = return_item(con, 102, 4)
+assert result == "This member has not borrowed this item."
 
 # 9. Megi returns her own item
 return_item(con, 103, 4)

@@ -1,0 +1,799 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LibrarySystem</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-slate-50 text-slate-800">
+
+    <div class="flex min-h-screen">
+
+        <!-- Sidebar -->
+        <aside class="w-64 shrink-0 bg-slate-900 text-white min-h-screen p-6 shadow-xl">
+
+            <!-- Logo -->
+            <div class="mb-12">
+                <div class="flex items-center gap-3">
+
+                    <div class="bg-blue-500 rounded-xl p-3">
+                        <svg xmlns="http://www.w3.org/2000/svg"
+                             class="w-7 h-7"
+                             fill="none"
+                             viewBox="0 0 24 24"
+                             stroke="currentColor"
+                             stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                  d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5S19.832 5.477 21 6.253v13C19.832 18.477 18.246 18 16.5 18s-3.332.477-4.5 1.253"/>
+                        </svg>
+                    </div>
+
+                    <div>
+                        <h1 class="text-xl font-bold tracking-wide">
+                            LibrarySystem
+                        </h1>
+                        <p class="text-xs text-slate-400 mt-1">
+                            Management Panel
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <p class="text-xs font-semibold uppercase tracking-widest text-slate-500 mb-4">
+                Main Menu
+            </p>
+
+            <nav class="space-y-2">
+
+                <a href="#" id="dashboardLink"
+                   class="flex items-center gap-3 px-4 py-3 rounded-xl bg-blue-600 text-white font-medium shadow-lg">
+                    <span>▦</span>
+                    Dashboard
+                </a>
+
+                <a href="#" id="booksLink"
+                   class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-300 hover:bg-slate-800 hover:text-white transition">
+                    <span>▤</span>
+                    Books
+                </a>
+
+                <a href="#" id="magazinesLink"
+                   class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-300 hover:bg-slate-800 hover:text-white transition">
+                    <span>▧</span>
+                    Magazines
+                </a>
+
+                <a href="#" id="membersLink"
+                   class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-300 hover:bg-slate-800 hover:text-white transition">
+                    <span>♙</span>
+                    Members
+                </a>
+
+                <a href="#" id="loansLink"
+                   class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-300 hover:bg-slate-800 hover:text-white transition">
+                    <span>⇄</span>
+                    Loans
+                </a>
+
+                <a href="#" id="borrowReturnLink"
+                   class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-300 hover:bg-slate-800 hover:text-white transition">
+                    <span>↔</span>
+                    Borrow & Return
+                </a>
+
+                <a href="#" id="archivedItemsLink"
+                   class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-300 hover:bg-slate-800 hover:text-white transition">
+                    <span>▣</span>
+                    Archived Items
+                </a>
+
+            </nav>
+
+            <!-- Sidebar Footer -->
+            <div class="mt-16 border-t border-slate-700 pt-6">
+                <p class="text-xs text-slate-500">
+                    Library Management System
+                </p>
+                <p class="text-xs text-slate-400 mt-2">
+                    Version 1.0
+                </p>
+            </div>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="flex-1 min-w-0 p-6 lg:p-10 bg-slate-50">
+
+
+            <!-- Dashboard Section -->
+            <section id="dashboardSection">
+
+                <div class="mb-8">
+                    <h2 class="text-3xl font-bold text-slate-800">
+                        Dashboard
+                    </h2>
+
+                    <p class="text-slate-500 mt-2">
+                        Welcome to your library management system.
+                    </p>
+                </div>
+
+
+                <!-- Statistics -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                        <div class="flex justify-between items-center">
+                            <p class="text-slate-500 text-sm font-medium">
+                                Total Books
+                            </p>
+                            <span class="bg-blue-100 text-blue-600 p-3 rounded-xl">▤</span>
+                        </div>
+
+                        <h3 id="totalBooks" class="text-3xl font-bold text-slate-800 mt-4">
+                            0
+                        </h3>
+                        <p class="text-xs text-slate-400 mt-2">Books in the library</p>
+                    </div>
+
+
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                        <div class="flex justify-between items-center">
+                            <p class="text-slate-500 text-sm font-medium">
+                                Total Magazines
+                            </p>
+                            <span class="bg-purple-100 text-purple-600 p-3 rounded-xl">▧</span>
+                        </div>
+
+                        <h3 id="totalMagazines" class="text-3xl font-bold text-slate-800 mt-4">
+                            0
+                        </h3>
+                        <p class="text-xs text-slate-400 mt-2">Magazines available</p>
+                    </div>
+
+
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                        <div class="flex justify-between items-center">
+                            <p class="text-slate-500 text-sm font-medium">
+                                Total Members
+                            </p>
+                            <span class="bg-green-100 text-green-600 p-3 rounded-xl">♙</span>
+                        </div>
+
+                        <h3 id="totalMembers" class="text-3xl font-bold text-slate-800 mt-4">
+                            0
+                        </h3>
+                        <p class="text-xs text-slate-400 mt-2">Registered members</p>
+                    </div>
+
+
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                        <div class="flex justify-between items-center">
+                            <p class="text-slate-500 text-sm font-medium">
+                                Active Loans
+                            </p>
+                            <span class="bg-orange-100 text-orange-600 p-3 rounded-xl">⇄</span>
+                        </div>
+
+                        <h3 id="activeLoans" class="text-3xl font-bold text-slate-800 mt-4">
+                            0
+                        </h3>
+                        <p class="text-xs text-slate-400 mt-2">Currently borrowed items</p>
+                    </div>
+
+                </div>
+
+
+                <!-- Recent Books -->
+                <div class="mt-10 bg-white rounded-2xl shadow-sm border border-slate-100 p-6">
+
+                    <div class="flex justify-between items-center mb-6">
+
+                        <div>
+                            <h2 class="text-xl font-bold text-slate-800">
+                                Recent Books
+                            </h2>
+
+                            <p class="text-sm text-slate-500 mt-1">
+                                Recently added books to the library
+                            </p>
+                        </div>
+
+                        <a href="#" id="viewAllBooksLink"
+                           class="text-sm font-medium text-blue-600 hover:text-blue-800">
+                            View all →
+                        </a>
+
+                    </div>
+
+                    <div class="overflow-x-auto">
+
+                        <table class="w-full text-left">
+
+                            <thead>
+                                <tr class="border-b border-slate-100 text-xs uppercase tracking-wider text-slate-500">
+                                    <th class="py-4 font-semibold">Book</th>
+                                    <th class="py-4 font-semibold">Author</th>
+                                    <th class="py-4 font-semibold">ISBN</th>
+                                    <th class="py-4 font-semibold">Status</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="booksTable" class="text-sm text-slate-700">
+                                <tr>
+                                    <td colspan="4" class="py-4 text-slate-500">
+                                        Loading books...
+                                    </td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Members Section -->
+            <section id="membersSection" class="hidden">
+
+                <div class="mb-8">
+                    <h2 class="text-3xl font-bold text-slate-800">
+                        Members
+                    </h2>
+
+                    <p class="text-slate-500 mt-2">
+                        Registered library members
+                    </p>
+                </div>
+
+
+                <!-- Add Member Form -->
+                <div class="bg-white border border-slate-100 rounded-2xl p-6 shadow-sm">
+
+                    <h3 class="text-lg font-bold text-slate-800">
+                        Register a New Member
+                    </h3>
+
+                    <form id="addMemberForm" class="mt-5">
+
+                        <div>
+                            <label class="block text-sm font-medium text-slate-600 mb-2">
+                                Member Name
+                            </label>
+
+                            <input
+                                type="text"
+                                id="memberName"
+                                placeholder="Enter member name"
+                                class="w-full border border-slate-200 rounded-xl p-3 outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
+                                required
+                            >
+                        </div>
+
+                        <div class="mt-5">
+                            <button
+                                type="submit"
+                                class="bg-blue-600 text-white px-6 py-3 rounded-xl font-medium hover:bg-blue-700 transition shadow-sm"
+                            >
+                                + Register Member
+                            </button>
+                        </div>
+
+                    </form>
+
+                </div>
+
+
+                <!-- Members Table -->
+                <div class="mt-8 bg-white rounded-2xl shadow-sm border border-slate-100 p-6 overflow-x-auto">
+
+                    <h3 class="text-lg font-bold text-slate-800 mb-5">
+                        All Members
+                    </h3>
+
+                    <table class="w-full text-left">
+
+                        <thead>
+                            <tr class="border-b border-slate-100 text-xs uppercase tracking-wider text-slate-500">
+                                <th class="py-4 font-semibold">ID</th>
+                                <th class="py-4 font-semibold">Name</th>
+                                <th class="py-4 font-semibold">Borrowed Items</th>
+                                <th class="py-4 font-semibold">Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="membersTable" class="text-sm text-slate-700">
+                            <tr>
+                                <td colspan="4" class="py-4 text-slate-500">
+                                    Loading members...
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <!-- Books Section -->
+            <section id="booksSection" class="hidden">
+
+                <div class="mb-8">
+                    <h2 class="text-3xl font-bold text-slate-800">
+                        Books
+                    </h2>
+
+                    <p class="text-slate-500 mt-2">
+                        Manage all books in the library.
+                    </p>
+                </div>
+
+
+                <!-- Add Book Form -->
+                <div class="bg-white border border-slate-100 rounded-2xl p-6 shadow-sm">
+
+                    <h3 class="text-lg font-bold text-slate-800">
+                        Add a New Book
+                    </h3>
+
+                    <form id="addBookForm" class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-5">
+
+                        <div>
+                            <label class="block text-sm font-medium text-slate-600 mb-2">
+                                Book Title
+                            </label>
+
+                            <input
+                                type="text"
+                                id="bookTitle"
+                                placeholder="Enter book title"
+                                class="w-full border border-slate-200 rounded-xl p-3 outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
+                                required
+                            >
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-slate-600 mb-2">
+                                Author
+                            </label>
+
+                            <input
+                                type="text"
+                                id="bookAuthor"
+                                placeholder="Enter author name"
+                                class="w-full border border-slate-200 rounded-xl p-3 outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
+                                required
+                            >
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-slate-600 mb-2">
+                                ISBN
+                            </label>
+
+                            <input
+                                type="text"
+                                id="bookIsbn"
+                                placeholder="Enter ISBN"
+                                class="w-full border border-slate-200 rounded-xl p-3 outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
+                                required
+                            >
+                        </div>
+
+                        <div class="md:col-span-3">
+                            <button
+                                type="submit"
+                                class="bg-blue-600 text-white px-6 py-3 rounded-xl font-medium hover:bg-blue-700 transition shadow-sm"
+                            >
+                                + Add Book
+                            </button>
+                        </div>
+
+                    </form>
+
+                </div>
+
+
+                <!-- Books Table -->
+                <div class="mt-8 bg-white rounded-2xl shadow-sm border border-slate-100 p-6 overflow-x-auto">
+
+                    <h3 class="text-lg font-bold text-slate-800 mb-5">
+                        All Books
+                    </h3>
+
+                    <table class="w-full text-left">
+
+                        <thead>
+                            <tr class="border-b border-slate-100 text-xs uppercase tracking-wider text-slate-500">
+                                <th class="py-4 font-semibold">ID</th>
+                                <th class="py-4 font-semibold">Title</th>
+                                <th class="py-4 font-semibold">Author</th>
+                                <th class="py-4 font-semibold">ISBN</th>
+                                <th class="py-4 font-semibold">Status</th>
+                                <th class="py-4 font-semibold">Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="allBooksTable" class="text-sm text-slate-700">
+                            <tr>
+                                <td colspan="6" class="py-4 text-slate-500">
+                                    Loading books...
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <!-- Magazines Section -->
+            <section id="magazinesSection" class="hidden">
+
+                <div class="mb-8">
+                    <h2 class="text-3xl font-bold text-slate-800">
+                        Magazines
+                    </h2>
+
+                    <p class="text-slate-500 mt-2">
+                        Manage all magazines in the library.
+                    </p>
+                </div>
+
+
+                <!-- Add Magazine Form -->
+                <div class="bg-white border border-slate-100 rounded-2xl p-6 shadow-sm">
+
+                    <h3 class="text-lg font-bold text-slate-800">
+                        Add a New Magazine
+                    </h3>
+
+                    <form id="addMagazineForm" class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-5">
+
+                        <div>
+                            <label class="block text-sm font-medium text-slate-600 mb-2">
+                                Magazine Title
+                            </label>
+
+                            <input
+                                type="text"
+                                id="magazineTitle"
+                                placeholder="Enter magazine title"
+                                class="w-full border border-slate-200 rounded-xl p-3 outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
+                                required
+                            >
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-slate-600 mb-2">
+                                Issue Number
+                            </label>
+
+                            <input
+                                type="number"
+                                id="magazineIssue"
+                                placeholder="Enter issue number"
+                                class="w-full border border-slate-200 rounded-xl p-3 outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
+                                min="1"
+                                required
+                            >
+                        </div>
+
+                        <div class="md:col-span-2">
+                            <button
+                                type="submit"
+                                class="bg-blue-600 text-white px-6 py-3 rounded-xl font-medium hover:bg-blue-700 transition shadow-sm"
+                            >
+                                + Add Magazine
+                            </button>
+                        </div>
+
+                    </form>
+
+                </div>
+
+
+                <!-- Magazines Table -->
+                <div class="mt-8 bg-white rounded-2xl shadow-sm border border-slate-100 p-6 overflow-x-auto">
+
+                    <h3 class="text-lg font-bold text-slate-800 mb-5">
+                        All Magazines
+                    </h3>
+
+                    <table class="w-full text-left">
+
+                        <thead>
+                            <tr class="border-b border-slate-100 text-xs uppercase tracking-wider text-slate-500">
+                                <th class="py-4 font-semibold">ID</th>
+                                <th class="py-4 font-semibold">Title</th>
+                                <th class="py-4 font-semibold">Issue Number</th>
+                                <th class="py-4 font-semibold">Status</th>
+                                <th class="py-4 font-semibold">Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="magazinesTable" class="text-sm text-slate-700">
+                            <tr>
+                                <td colspan="5" class="py-4 text-slate-500">
+                                    Loading magazines...
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <!-- Archived Items Section -->
+            <section id="archivedItemsSection" class="hidden">
+
+                <div class="mb-8">
+                    <h2 class="text-3xl font-bold text-slate-800">
+                        Archived Items
+                    </h2>
+
+                    <p class="text-slate-500 mt-2">
+                        View and restore archived books and magazines.
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 overflow-x-auto">
+
+                    <h3 class="text-lg font-bold text-slate-800 mb-5">
+                        Archived Items
+                    </h3>
+
+                    <table class="w-full text-left">
+
+                        <thead>
+                            <tr class="border-b border-slate-100 text-xs uppercase tracking-wider text-slate-500">
+                                <th class="py-4 font-semibold">ID</th>
+                                <th class="py-4 font-semibold">Title</th>
+                                <th class="py-4 font-semibold">Type</th>
+                                <th class="py-4 font-semibold">Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="archivedItemsTable" class="text-sm text-slate-700">
+                            <tr>
+                                <td colspan="4" class="py-4 text-slate-500">
+                                    Loading archived items...
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <!-- Loans Section -->
+            <section id="loansSection" class="hidden">
+
+                <div class="mb-8">
+                    <h2 class="text-3xl font-bold text-slate-800">
+                        Loans
+                    </h2>
+
+                    <p class="text-slate-500 mt-2">
+                        View all currently active loans.
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 overflow-x-auto">
+
+                    <h3 class="text-lg font-bold text-slate-800 mb-5">
+                        Active Loans
+                    </h3>
+
+                    <table class="w-full text-left">
+
+                        <thead>
+                            <tr class="border-b border-slate-100 text-xs uppercase tracking-wider text-slate-500">
+                                <th class="py-4 font-semibold">Member ID</th>
+                                <th class="py-4 font-semibold">Member Name</th>
+                                <th class="py-4 font-semibold">Item ID</th>
+                                <th class="py-4 font-semibold">Item Title</th>
+                                <th class="py-4 font-semibold">Borrowed Date</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="loansTable" class="text-sm text-slate-700">
+                            <tr>
+                                <td colspan="5" class="py-4 text-slate-500">
+                                    Loading loans...
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <!-- Borrow & Return Section -->
+            <section id="borrowReturnSection" class="hidden">
+
+                <div class="mb-8">
+                    <h2 class="text-3xl font-bold text-slate-800">
+                        Borrow & Return
+                    </h2>
+
+                    <p class="text-slate-500 mt-2">
+                        Manage book borrowing and returns.
+                    </p>
+                </div>
+
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+
+                    <!-- Borrow Form -->
+                    <div class="bg-white border border-slate-100 rounded-2xl p-6 shadow-sm">
+
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="bg-blue-100 text-blue-600 p-3 rounded-xl">
+                                ⇄
+                            </div>
+
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-800">
+                                    Borrow an Item
+                                </h3>
+                                <p class="text-sm text-slate-500">
+                                    Register a new loan
+                                </p>
+                            </div>
+                        </div>
+
+                        <form id="borrowForm" class="space-y-5">
+
+                            <div>
+                                <label class="block text-sm font-medium text-slate-600 mb-2">
+                                    Member
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="borrowMemberId"
+                                    list="borrowMembersList"
+                                    placeholder="Search for a member..."
+                                    class="w-full border border-slate-200 rounded-xl p-3 outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
+                                    autocomplete="off"
+                                    required
+                                >
+
+                                <datalist id="borrowMembersList"></datalist>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-slate-600 mb-2">
+                                    Book
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="borrowItemId"
+                                    list="borrowItemsList"
+                                    placeholder="Search for a book..."
+                                    class="w-full border border-slate-200 rounded-xl p-3 outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
+                                    autocomplete="off"
+                                    required
+                                >
+
+                                <datalist id="borrowItemsList"></datalist>
+                            </div>
+
+                            <button
+                                type="submit"
+                                class="w-full bg-blue-600 text-white px-5 py-3 rounded-xl font-medium hover:bg-blue-700 transition shadow-sm"
+                            >
+                                Borrow Item
+                            </button>
+
+                        </form>
+
+                    </div>
+
+
+                    <!-- Return Form -->
+                    <div class="bg-white border border-slate-100 rounded-2xl p-6 shadow-sm">
+
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="bg-green-100 text-green-600 p-3 rounded-xl">
+                                ↩
+                            </div>
+
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-800">
+                                    Return an Item
+                                </h3>
+                                <p class="text-sm text-slate-500">
+                                    Complete an active loan
+                                </p>
+                            </div>
+                        </div>
+
+                        <form id="returnForm" class="space-y-5">
+
+                            <div>
+                                <label class="block text-sm font-medium text-slate-600 mb-2">
+                                    Member
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="returnMemberId"
+                                    list="returnMembersList"
+                                    placeholder="Search for a member..."
+                                    class="w-full border border-slate-200 rounded-xl p-3 outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
+                                    autocomplete="off"
+                                    required
+                                >
+
+                                <datalist id="returnMembersList"></datalist>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-slate-600 mb-2">
+                                    Active Loan
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="returnItemId"
+                                    list="returnItemsList"
+                                    placeholder="Search for an item..."
+                                    class="w-full border border-slate-200 rounded-xl p-3 outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
+                                    autocomplete="off"
+                                    required
+                                >
+
+                                <datalist id="returnItemsList"></datalist>
+                            </div>
+
+                            <button
+                                type="submit"
+                                class="w-full bg-green-600 text-white px-5 py-3 rounded-xl font-medium hover:bg-green-700 transition shadow-sm"
+                            >
+                                Return Item
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="/static/script.js"></script>
+
+</body>
+</html>
